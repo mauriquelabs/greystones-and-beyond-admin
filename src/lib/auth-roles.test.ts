@@ -1,10 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { PUBLISH_ROLES } from "@/lib/constants";
-
-function canPublish(roles: string[]): boolean {
-  return roles.some((role) => PUBLISH_ROLES.has(role));
-}
+import { canManageAccounts, canPublish } from "@/lib/roles";
 
 describe("publish roles", () => {
   it("allows operator and admin", () => {
@@ -16,5 +12,17 @@ describe("publish roles", () => {
   it("rejects practitioner and member alone", () => {
     expect(canPublish(["practitioner"])).toBe(false);
     expect(canPublish(["member", "business"])).toBe(false);
+  });
+});
+
+describe("manage accounts roles", () => {
+  it("allows admin only", () => {
+    expect(canManageAccounts(["admin"])).toBe(true);
+    expect(canManageAccounts(["operator", "admin"])).toBe(true);
+  });
+
+  it("rejects operator alone", () => {
+    expect(canManageAccounts(["operator"])).toBe(false);
+    expect(canManageAccounts(["practitioner"])).toBe(false);
   });
 });

@@ -4,14 +4,12 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
 import { apiRequest } from "@/lib/api/client";
-import { AUTH_COOKIE, PUBLISH_ROLES } from "@/lib/constants";
+import { AUTH_COOKIE } from "@/lib/constants";
+import { canManageAccounts, canPublish } from "@/lib/roles";
 import type { User } from "@/lib/types";
 
 export { AUTH_COOKIE } from "@/lib/constants";
-
-export function canPublish(roles: string[]): boolean {
-  return roles.some((role) => PUBLISH_ROLES.has(role));
-}
+export { canManageAccounts, canPublish } from "@/lib/roles";
 
 export async function getToken(): Promise<string | null> {
   const store = await cookies();
@@ -55,4 +53,12 @@ export async function requireOperator(): Promise<{ user: User; token: string }> 
   }
 
   return { user: result.data, token };
+}
+
+export async function requireAdmin(): Promise<{ user: User; token: string }> {
+  const session = await requireOperator();
+  if (!canManageAccounts(session.user.roles)) {
+    redirect("/events");
+  }
+  return session;
 }

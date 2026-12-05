@@ -3,11 +3,12 @@ import type { ReactNode } from "react";
 
 import { logoutAction } from "@/app/actions/auth";
 import { Button } from "@/components/ui/Button";
+import { canManageAccounts } from "@/lib/roles";
 import type { User } from "@/lib/types";
 
 import styles from "./OperatorShell.module.css";
 
-const NAV = [
+const BASE_NAV = [
   { href: "/events", label: "Events" },
   { href: "/venues", label: "Venues" },
   { href: "/enquiries", label: "Enquiries" },
@@ -30,6 +31,10 @@ export function OperatorShell({
   pathname: string;
   children: ReactNode;
 }) {
+  const nav = canManageAccounts(user.roles)
+    ? [...BASE_NAV, { href: "/operators", label: "Operators" }]
+    : [...BASE_NAV];
+
   return (
     <div className={styles.shell}>
       <aside className={styles.sidebar}>
@@ -38,7 +43,7 @@ export function OperatorShell({
           <div className={styles.brandName}>Greystones & Beyond</div>
         </div>
         <nav className={styles.nav} aria-label="Operator">
-          {NAV.map((item) => {
+          {nav.map((item) => {
             const active =
               pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (

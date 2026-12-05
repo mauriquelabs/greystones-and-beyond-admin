@@ -3,7 +3,8 @@
 import { redirect } from "next/navigation";
 
 import { apiRequest, formatApiError } from "@/lib/api/client";
-import { canPublish, clearToken, setToken } from "@/lib/auth";
+import { clearToken, setToken } from "@/lib/auth";
+import { canPublish } from "@/lib/roles";
 import type { TokenData } from "@/lib/types";
 
 export type AuthState = {

@@ -6,6 +6,7 @@ import type {
   Paginated,
   Registration,
   TicketType,
+  User,
   Venue,
 } from "@/lib/types";
 
@@ -151,6 +152,26 @@ export async function updateEnquiry(
     method: "PATCH",
     token,
     body: { status },
+  });
+}
+
+export async function createOperatorAccount(
+  token: string,
+  payload: {
+    email: string;
+    password: string;
+    name?: string | null;
+  },
+) {
+  return apiRequest<User>("/v1/admin/create-account", {
+    method: "POST",
+    token,
+    body: {
+      email: payload.email,
+      password: payload.password,
+      name: payload.name ?? null,
+      role: "operator",
+    },
   });
 }
 

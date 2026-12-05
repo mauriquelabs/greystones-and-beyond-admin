@@ -15,5 +15,6 @@ Operator admin for Greystones & Beyond / The Wellness Hub.
 - Backend: `mauriquelabs/greystones-and-beyond-api` (`API_URL`)
 - Public site: `mauriquelabs/wellness-hub` — do **not** put operator routes there
 - Auth: JWT in httpOnly cookie `gab_operator_token`; publish roles are `operator` and `admin`
+- Account creation: first admin via API `scripts/seed_admin.py`; further operators via `/operators` (admin-only)
 - Times: capture Europe/Dublin wall time; API stores UTC
 - Money: integer cents
