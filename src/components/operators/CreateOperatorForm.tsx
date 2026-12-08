@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef } from "react";
 
 import {
   createOperatorAction,
@@ -10,13 +10,20 @@ import { Button } from "@/components/ui/Button";
 import formStyles from "@/components/ui/Form.module.css";
 
 export function CreateOperatorForm() {
+  const formRef = useRef<HTMLFormElement>(null);
   const [state, formAction, pending] = useActionState(
     createOperatorAction,
     {} as OperatorActionState,
   );
 
+  useEffect(() => {
+    if (state.success) {
+      formRef.current?.reset();
+    }
+  }, [state.success, state.createdEmail]);
+
   return (
-    <form action={formAction} className={formStyles.stack}>
+    <form ref={formRef} action={formAction} className={formStyles.stack}>
       {state.error ? <p className={formStyles.error}>{state.error}</p> : null}
       {state.success ? (
         <p className={formStyles.success}>{state.success}</p>

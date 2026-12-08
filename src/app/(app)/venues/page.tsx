@@ -2,6 +2,7 @@ import { createVenueAction, deleteVenueAction } from "@/app/actions/events";
 import { OperatorShell } from "@/components/shell/OperatorShell";
 import pageStyles from "@/components/shell/Page.module.css";
 import { Button } from "@/components/ui/Button";
+import { ConfirmForm } from "@/components/ui/ConfirmForm";
 import { VenueForm } from "@/components/venues/VenueForm";
 import { listVenues } from "@/lib/api/admin";
 import { formatApiError } from "@/lib/api/client";
@@ -46,7 +47,8 @@ export default async function VenuesPage() {
                       </td>
                       <td>{venue.locality}</td>
                       <td>
-                        <form
+                        <ConfirmForm
+                          message={`Delete venue “${venue.name}”? Events using it may lose their location.`}
                           action={async () => {
                             "use server";
                             await deleteVenueAction(venue.id);
@@ -55,7 +57,7 @@ export default async function VenuesPage() {
                           <Button type="submit" variant="ghost">
                             Delete
                           </Button>
-                        </form>
+                        </ConfirmForm>
                       </td>
                     </tr>
                   ))}

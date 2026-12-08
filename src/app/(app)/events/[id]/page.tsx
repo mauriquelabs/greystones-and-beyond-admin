@@ -9,6 +9,7 @@ import { TicketForm } from "@/components/events/TicketForm";
 import { OperatorShell } from "@/components/shell/OperatorShell";
 import pageStyles from "@/components/shell/Page.module.css";
 import { Button } from "@/components/ui/Button";
+import { ConfirmForm } from "@/components/ui/ConfirmForm";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import formStyles from "@/components/ui/Form.module.css";
 import {
@@ -106,7 +107,8 @@ export default async function EventDetailPage({
                           {ticket.spots_remaining ?? ticket.quantity_total ?? "∞"}
                         </td>
                         <td>
-                          <form
+                          <ConfirmForm
+                            message={`Remove ticket type “${ticket.name}”?`}
                             action={async () => {
                               "use server";
                               await deleteTicketAction(event.id, ticket.id);
@@ -115,7 +117,7 @@ export default async function EventDetailPage({
                             <Button type="submit" variant="ghost">
                               Remove
                             </Button>
-                          </form>
+                          </ConfirmForm>
                         </td>
                       </tr>
                     ))}
