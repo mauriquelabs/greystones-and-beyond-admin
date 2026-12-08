@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { apiRequest, formatApiError } from "@/lib/api/client";
 import { clearToken, setToken } from "@/lib/auth";
 import { canPublish } from "@/lib/roles";
+import { safeNextPath } from "@/lib/safe-next-path";
 import type { TokenData } from "@/lib/types";
 
 export type AuthState = {
@@ -17,6 +18,7 @@ export async function loginAction(
 ): Promise<AuthState> {
   const email = String(formData.get("email") ?? "").trim();
   const password = String(formData.get("password") ?? "");
+  const next = safeNextPath(String(formData.get("next") ?? ""));
 
   if (!email || !password) {
     return { error: "Email and password are required." };
@@ -48,7 +50,7 @@ export async function loginAction(
   }
 
   await setToken(result.data.access_token);
-  redirect("/events");
+  redirect(next);
 }
 
 export async function logoutAction(): Promise<void> {

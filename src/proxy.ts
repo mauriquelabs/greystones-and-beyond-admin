@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 import { AUTH_COOKIE } from "@/lib/constants";
+import { safeNextPath } from "@/lib/safe-next-path";
 
 const PUBLIC_PATHS = new Set(["/login"]);
 
@@ -17,7 +18,8 @@ export function proxy(request: NextRequest) {
   }
 
   if (token && pathname === "/login") {
-    return NextResponse.redirect(new URL("/events", request.url));
+    const destination = safeNextPath(request.nextUrl.searchParams.get("next"));
+    return NextResponse.redirect(new URL(destination, request.url));
   }
 
   return NextResponse.next();
