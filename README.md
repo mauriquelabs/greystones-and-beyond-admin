@@ -74,7 +74,10 @@ npm run build
 npm run lint
 npm run typecheck
 npm test
+npm run ci
 ```
+
+GitHub Actions runs `lint`, `typecheck`, `test`, and `build` on pushes and pull requests.
 
 ## Deploy
 
