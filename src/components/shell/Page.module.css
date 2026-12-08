@@ -27,10 +27,15 @@
 
 .tableWrap {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  margin-inline: calc(var(--space-xl) * -1);
+  padding-inline: var(--space-xl);
 }
 
 .table {
   width: 100%;
+  min-width: 32rem;
   border-collapse: collapse;
 }
 
@@ -80,5 +85,36 @@
 
   .panel {
     padding: var(--space-lg);
+  }
+
+  .tableWrap {
+    margin-inline: calc(var(--space-lg) * -1);
+    padding-inline: var(--space-lg);
+  }
+
+  .table th,
+  .table td {
+    padding: 0.8rem 0.65rem;
+    font-size: var(--text-sm);
+  }
+
+  .empty {
+    padding: var(--space-lg);
+  }
+}
+
+@media (max-width: 480px) {
+  .panel {
+    padding: var(--space-md);
+    border-radius: var(--radius-md);
+  }
+
+  .tableWrap {
+    margin-inline: calc(var(--space-md) * -1);
+    padding-inline: var(--space-md);
+  }
+
+  .panelHeader h2 {
+    font-size: 1.35rem;
   }
 }

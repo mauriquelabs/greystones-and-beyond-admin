@@ -1,5 +1,7 @@
+"use client";
+
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 
 import { logoutAction } from "@/app/actions/auth";
 import { Button } from "@/components/ui/Button";
@@ -31,23 +33,71 @@ export function OperatorShell({
   pathname: string;
   children: ReactNode;
 }) {
+  const navId = useId();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [menuPathname, setMenuPathname] = useState(pathname);
   const nav = canManageAccounts(user.roles)
     ? [...BASE_NAV, { href: "/operators", label: "Operators" }]
     : [...BASE_NAV];
 
+  if (menuPathname !== pathname) {
+    setMenuPathname(pathname);
+    setMenuOpen(false);
+  }
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [menuOpen]);
+
   return (
-    <div className={styles.shell}>
-      <aside className={styles.sidebar}>
-        <div className={styles.brand}>
-          <span className={styles.brandEyebrow}>Operator</span>
-          <div className={styles.brandName}>Greystones & Beyond</div>
+    <div className={styles.shell} data-menu-open={menuOpen}>
+      <button
+        type="button"
+        className={styles.backdrop}
+        aria-label="Dismiss menu"
+        tabIndex={menuOpen ? 0 : -1}
+        onClick={() => setMenuOpen(false)}
+      />
+
+      <aside className={styles.sidebar} id={navId}>
+        <div className={styles.sidebarTop}>
+          <div className={styles.brand}>
+            <span className={styles.brandEyebrow}>Operator</span>
+            <div className={styles.brandName}>Greystones & Beyond</div>
+          </div>
+          <button
+            type="button"
+            className={styles.closeMenu}
+            aria-label="Close menu"
+            onClick={() => setMenuOpen(false)}
+          >
+            <span aria-hidden="true">×</span>
+          </button>
         </div>
+
         <nav className={styles.nav} aria-label="Operator">
           {nav.map((item) => {
             const active =
               pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
-              <Link key={item.href} href={item.href} data-active={active}>
+              <Link
+                key={item.href}
+                href={item.href}
+                data-active={active}
+                onClick={() => setMenuOpen(false)}
+              >
                 <span>{item.label}</span>
                 {"stub" in item && item.stub ? (
                   <span className={styles.navHint}>Soon</span>
@@ -56,6 +106,7 @@ export function OperatorShell({
             );
           })}
         </nav>
+
         <div className={styles.sidebarFooter}>
           <div className={styles.userMeta}>
             <strong>{user.name ?? user.email}</strong>
@@ -68,10 +119,27 @@ export function OperatorShell({
           </form>
         </div>
       </aside>
+
       <div className={styles.main}>
         <header className={styles.topbar}>
-          <h1 className={styles.topbarTitle}>{title}</h1>
-          {actions}
+          <div className={styles.topbarStart}>
+            <button
+              type="button"
+              className={styles.menuToggle}
+              aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+              aria-expanded={menuOpen}
+              aria-controls={navId}
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              <span className={styles.menuToggleBars} aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </span>
+            </button>
+            <h1 className={styles.topbarTitle}>{title}</h1>
+          </div>
+          {actions ? <div className={styles.topbarActions}>{actions}</div> : null}
         </header>
         <div className={styles.content}>{children}</div>
       </div>

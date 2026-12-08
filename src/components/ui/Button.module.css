@@ -66,3 +66,13 @@
 .block {
   width: 100%;
 }
+
+@media (max-width: 480px) {
+  .button {
+    min-height: 2.85rem;
+  }
+
+  .button:hover {
+    transform: none;
+  }
+}
