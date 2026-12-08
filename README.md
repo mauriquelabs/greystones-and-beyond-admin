@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Greystones & Beyond Operator
 
-## Getting Started
+Separate operator client for [Greystones & Beyond](https://thewellnesshubireland.com). This app is not part of the public website bundle (`wellness-hub`) and is not served from the API image.
 
-First, run the development server:
+It talks to [`greystones-and-beyond-api`](https://github.com/mauriquelabs/greystones-and-beyond-api) over versioned HTTP JSON:
+
+- `POST /v1/auth/login`
+- `GET /v1/me`
+- `/v1/admin/*` publishing and CRM routes
+
+## Stack
+
+- Next.js App Router + TypeScript
+- Server Actions + httpOnly JWT cookie
+- Brand tokens aligned with the public site (Fraunces / Figtree / olive–sea–gold)
+
+## Accounts
+
+There is no public sign-up. Bootstrap the first **admin** on the API, then create **operators** from this UI.
+
+### 1. Seed the first admin (API)
+
+In the API repo, against local Postgres:
+
+```bash
+uv run python scripts/seed_admin.py --email you@example.com --password 'choose-a-password'
+```
+
+On staging Fly:
+
+```bash
+fly ssh console --app greystones-api-staging \
+  -C "python scripts/seed_admin.py --email you@example.com --password '<password>'"
+```
+
+If that email already existed as an operator, the script replaces its roles with `admin`. Sign in again so the JWT includes `admin`.
+
+### 2. Sign in here
+
+Open the operator app and sign in with that admin email/password. Only `operator` and `admin` roles can enter.
+
+### 3. Create more operators (admin UI)
+
+Admins see **Operators** in the sidebar. That form calls `POST /v1/admin/create-account` and can assign only the `operator` role. It cannot create another admin.
+
+## Local setup
+
+```bash
+cp .env.example .env.local
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000). Set `API_URL` to your API origin (staging or local uvicorn).
+
+Server-side fetches from this app do not require CORS. Add this app’s origin to the API `CORS_ORIGINS` only if you later call the API from the browser.
+
+## v1 scope
+
+- Login gated to publish roles (`operator`, `admin`)
+- Events: list, create, edit, publish/unpublish, delete
+- Ticket types and registrations on an event
+- Venues
+- Enquiries inbox
+- Contact export (CSV / JSON)
+- Create operator (admin-only)
+- Stub nav for listings, magazine, and plans
+
+## Scripts
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build
+npm run lint
+npm run typecheck
+npm test
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deploy
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Host as its own Vercel project (`greystones-and-beyond-admin`). Set `API_URL` to the staging or production API origin.

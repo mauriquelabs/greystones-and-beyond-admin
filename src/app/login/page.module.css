@@ -1,0 +1,33 @@
+.page {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: var(--space-xl) var(--space-md);
+}
+
+.card {
+  width: min(100%, 28rem);
+  display: grid;
+  gap: var(--space-lg);
+  padding: var(--space-2xl) var(--space-xl);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(61, 67, 44, 0.1);
+  box-shadow: var(--shadow-soft);
+}
+
+.eyebrow {
+  font-family: var(--font-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-olive);
+  font-size: 0.8rem;
+}
+
+.card h1 {
+  font-size: var(--text-2xl);
+}
+
+.lede {
+  color: rgba(26, 28, 24, 0.7);
+}
