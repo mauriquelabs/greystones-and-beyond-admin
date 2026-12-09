@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, Figtree, Fraunces } from "next/font/google";
 
 import "./globals.css";
@@ -29,6 +29,13 @@ export const metadata: Metadata = {
   },
   description:
     "Operator portal for publishing events, managing enquiries, and exporting contacts.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#3d432c",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

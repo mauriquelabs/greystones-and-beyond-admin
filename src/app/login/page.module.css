@@ -2,7 +2,11 @@
   display: grid;
   place-items: center;
   min-height: 100vh;
-  padding: var(--space-xl) var(--space-md);
+  min-height: 100dvh;
+  padding: max(var(--space-xl), env(safe-area-inset-top, 0px))
+    max(var(--space-md), env(safe-area-inset-right, 0px))
+    max(var(--space-xl), env(safe-area-inset-bottom, 0px))
+    max(var(--space-md), env(safe-area-inset-left, 0px));
 }
 
 .card {
@@ -14,6 +18,16 @@
   background: rgba(255, 255, 255, 0.72);
   border: 1px solid rgba(61, 67, 44, 0.1);
   box-shadow: var(--shadow-soft);
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: var(--space-xl) var(--space-lg);
+  }
+
+  .card h1 {
+    font-size: 1.75rem;
+  }
 }
 
 .eyebrow {
